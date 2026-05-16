@@ -1,0 +1,61 @@
+/** Base colors */
+--clr-dark-a0: #000000;
+--clr-light-a0: #ffffff;
+
+Tints
+Best used for primary elements like buttons, links, and other primary elements:-
+/** Theme primary colors */
+--clr-primary-a0: #303ef9;
+--clr-primary-a10: #5a52fb;
+--clr-primary-a20: #7767fc;
+--clr-primary-a30: #8f7bfd;
+--clr-primary-a40: #a590fe;
+--clr-primary-a50: #b8a6ff;
+
+Surface colors
+Best used for surface elements like cards, backgrounds, and other surface elements:-
+/** Theme surface colors */
+--clr-surface-a0: #121212;
+--clr-surface-a10: #282828;
+--clr-surface-a20: #3f3f3f;
+--clr-surface-a30: #575757;
+--clr-surface-a40: #717171;
+--clr-surface-a50: #8b8b8b;
+
+Tonal surface colors
+A tonal surface variant, best used for surface elements like cards, backgrounds, and other surface elements:-
+/** Theme tonal surface colors */
+--clr-surface-tonal-a0: #1a1726;
+--clr-surface-tonal-a10: #2f2c3a;
+--clr-surface-tonal-a20: #464350;
+--clr-surface-tonal-a30: #5e5b67;
+--clr-surface-tonal-a40: #76747e;
+--clr-surface-tonal-a50: #908e97;
+
+Success colors
+Use for things that went right: confirmations, success messages, positive badges.
+/** Success colors */
+--clr-success-a0: #22946e;
+--clr-success-a10: #47d5a6;
+--clr-success-a20: #9ae8ce;
+
+Warning colors
+Use when something needs attention soon: cautions, upcoming issues, soft alerts:-
+/** Warning colors */
+--clr-warning-a0: #a87a2a;
+--clr-warning-a10: #d7ac61;
+--clr-warning-a20: #ecd7b2;
+
+Danger colors
+Use when something is broken or destructive: errors, critical alerts, delete actions:-
+/** Danger colors */
+--clr-danger-a0: #9c2121;
+--clr-danger-a10: #d94a4a;
+--clr-danger-a20: #eb9e9e;
+
+Info colors
+Use to highlight helpful extras: tips, hints, general info banners.
+/** Info colors */
+--clr-info-a0: #21498a;
+--clr-info-a10: #4077d1;
+--clr-info-a20: #92b2e5;

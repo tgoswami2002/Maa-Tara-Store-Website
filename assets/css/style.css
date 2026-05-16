@@ -1,0 +1,756 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+}
+
+/*
+    Custom CSS for Maa Tara Store
+    Author: Gemini
+*/
+
+:root {
+    --primary-color: var(--clr-primary-a0); /* from Base colors.txt */
+    --secondary-color: var(--clr-surface-a50); /* from Base colors.txt */
+    --accent-color: #ffc107; /* Kept existing yellow accent */
+    --text-color: var(--clr-surface-a0); /* from Base colors.txt, very dark */
+    --heading-color: var(--clr-surface-tonal-a0); /* from Base colors.txt, very dark tonal */
+    --light-color: var(--clr-light-a0); /* from Base colors.txt */
+    --border-color: var(--clr-surface-a40); /* from Base colors.txt */
+    --success-color: var(--clr-success-a0); /* from Base colors.txt */
+    --error-color: var(--clr-danger-a0); /* from Base colors.txt */
+    
+    /* New Theming Variables */
+    --bg-color: var(--clr-light-a0);
+    --surface-bg: var(--clr-light-a0);
+    --header-footer-bg: var(--clr-surface-tonal-a0);
+    --card-text-color: var(--clr-surface-a20);
+    --header-text-color: var(--clr-light-a0);
+    --header-nav-link-color: rgba(255, 255, 255, 0.85); /* Keeping original rgba for now */
+    --header-border-color: rgba(255, 255, 255, 0.1); /* Keeping original rgba for now */
+
+    /* Base colors from Base colors.txt */
+    --clr-dark-a0: #000000;
+    --clr-light-a0: #ffffff;
+    --clr-primary-a0: #303ef9;
+    --clr-primary-a10: #5a52fb;
+    --clr-primary-a20: #7767fc;
+    --clr-primary-a30: #8f7bfd;
+    --clr-primary-a40: #a590fe;
+    --clr-primary-a50: #b8a6ff;
+    --clr-surface-a0: #121212;
+    --clr-surface-a10: #282828;
+    --clr-surface-a20: #3f3f3f;
+    --clr-surface-a30: #575757;
+    --clr-surface-a40: #717171;
+    --clr-surface-a50: #8b8b8b;
+    --clr-surface-tonal-a0: #1a1726;
+    --clr-surface-tonal-a10: #2f2c3a;
+    --clr-surface-tonal-a20: #464350;
+    --clr-surface-tonal-a30: #5e5b67;
+    --clr-surface-tonal-a40: #76747e;
+    --clr-surface-tonal-a50: #908e97;
+    --clr-success-a0: #22946e;
+    --clr-success-a10: #47d5a6;
+    --clr-success-a20: #9ae8ce;
+    --clr-warning-a0: #a87a2a;
+    --clr-warning-a10: #d7ac61;
+    --clr-warning-a20: #ecd7b2;
+    --clr-danger-a0: #9c2121;
+    --clr-danger-a10: #d94a4a;
+    --clr-danger-a20: #eb9e9e;
+    --clr-info-a0: #21498a;
+    --clr-info-a10: #4077d1;
+    --clr-info-a20: #92b2e5;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.7;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex-grow: 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: var(--heading-color);
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: #003d80;
+    text-decoration: underline;
+}
+
+/* Remove underline from buttons on hover */
+.btn:hover, a.btn:hover {
+    text-decoration: none;
+}
+
+
+a.btn-primary,
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    color: var(--light-color) !important; /* Ensure text is white */
+}
+
+.btn-primary:hover {
+    background-color: var(--clr-primary-a10);
+    border-color: var(--clr-primary-a10);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.btn-secondary {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--clr-dark-a0);
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 50px;
+}
+
+.btn-secondary:hover {
+    background-color: #e0a800;
+    border-color: #e0a800;
+    color: var(--clr-dark-a0);
+}
+
+.btn-danger {
+    border-radius: 50px;
+}
+
+
+/* --- Header & Navbar --- */
+#main-page-header {
+    height: 90px;
+    position: relative;
+    z-index: 1001;
+    background-color: var(--header-footer-bg);
+}
+
+#main-page-navbar {
+    background-color: var(--header-footer-bg);
+}
+
+/* All other flex properties removed to defer to Bootstrap */
+
+
+
+.navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800; /* Bolder */
+    font-size: 26px; /* Adjusted for smaller navbar */
+    color: var(--light-color); /* Light color for brand on dark background */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3); /* Subtle shadow */
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    color: var(--primary-color); /* Primary color on hover */
+    transform: scale(1.02); /* Slight scale up */
+    text-decoration: none; /* Remove underline on hover */
+}
+
+.nav-link {
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85); /* Slightly muted white */
+    margin: 0 0.5rem; /* Reduced margin */
+    padding: 0.5rem 1rem !important; /* Adjusted padding */
+    font-size: 1.05rem; /* Adjusted font size */
+    border-radius: 8px; /* More rounded corners */
+    transition: all 0.3s ease;
+    position: relative; /* For underline effect */
+}
+
+/* REMOVED ::after pseudo-element for hover underline */
+
+.nav-link.active, .nav-link:hover {
+    color: var(--primary-color); /* Primary color on hover/active */
+    text-decoration: none; /* Remove underline on hover */
+}
+
+
+/* Dropdown menu for dark navbar */
+.dropdown-menu {
+    background-color: var(--header-footer-bg); /* Dark background for dropdown */
+    border: 1px solid var(--header-border-color);
+}
+
+.dropdown-item {
+    color: var(--header-nav-link-color); /* Light text */
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: var(--primary-color); /* Primary color on hover */
+    color: var(--light-color);
+}
+
+.dropdown-divider {
+    border-top-color: var(--header-border-color);
+}
+
+/* Custom buttons for navbar */
+.navbar-nav .btn {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+}
+
+.navbar-nav .btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: var(--light-color);
+}
+
+.navbar-nav .btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .btn-primary:hover {
+    background-color: #003d80;
+    border-color: #003d80;
+    color: #333;
+}
+
+
+
+.footer h5 {
+    color: var(--light-color); /* Ensures footer headings are white */
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: var(--header-footer-bg);
+    color: var(--light-color); /* Changed from #aab1b9 to var(--light-color) */
+    padding: 4.5rem 0 2rem; /* Adjusted padding for a slightly softer feel */
+    margin-top: 4rem;
+}
+
+/* ... */
+.footer a {
+    color: var(--light-color); /* Changed from #aab1b9 to var(--light-color) */
+    text-decoration: none;
+    transition: color 0.3s ease; /* Only color transition */
+    border-bottom: none; /* Remove border */
+    padding-bottom: 0; /* Remove padding */
+}
+
+.footer a:hover {
+    color: var(--primary-color); /* Primary color on hover */
+    text-decoration: none; /* Remove subtle underline on hover */
+}
+
+.footer .social-icons {
+    margin-top: 1.5rem; /* Adjusted margin */
+}
+
+.footer .social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px; /* Back to original size */
+    height: 40px; /* Back to original size */
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--light-color);
+    margin-right: 10px; /* Back to original margin */
+    margin-bottom: 0; /* Remove bottom margin */
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Simpler transition */
+    font-size: 1.1rem; /* Slightly smaller icons */
+}
+
+.footer .social-icons a:hover {
+    background-color: var(--primary-color);
+    color: var(--light-color);
+    transform: translateY(-3px); /* Subtle lift */
+    box-shadow: none; /* Remove shadow on hover */
+}
+
+.footer .bottom-bar {
+    border-top: 1px solid #444c56;
+    padding-top: 1.5rem;
+    margin-top: 2.5rem; /* Slightly reduced margin */
+    font-size: 0.85rem; /* Smaller text */
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7); /* Slightly brighter text */
+}
+
+.footer .bottom-bar a {
+    color: var(--light-color); /* White for copyright link */
+    font-weight: 500; /* Slightly lighter weight */
+    text-decoration: none;
+}
+
+.footer .bottom-bar a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+.footer ul {
+    padding-left: 0;
+}
+
+.footer li i { /* Styling for icons in contact info */
+    margin-right: 8px;
+    color: var(--primary-color); /* Make icons stand out */
+}
+
+
+/* --- Page Sections --- */
+.section-title {
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 1rem;
+}
+
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+.section-padding {
+    padding: 80px 0;
+}
+
+.bg-light-gray {
+    background-color: var(--secondary-color);
+}
+
+/* --- Product & Gallery Cards --- */
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    height: 100%;
+    background-color: var(--surface-bg);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.card-img-top {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-text {
+    flex-grow: 1;
+    color: var(--card-text-color);
+}
+
+.card-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+/* --- Forms --- */
+.password-wrapper {
+    position: relative;
+}
+
+.password-toggle-btn {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--text-color);
+}
+
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 86, 179, 0.25);
+}
+
+/* --- Utility Classes --- */
+.trust-icon {
+    font-size: 3rem;
+    color: var(--primary-color);
+}
+
+/* --- WhatsApp Float Button --- */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 3px #999;
+    z-index: 100;
+    transition: all 0.3s ease-in-out;
+}
+
+/* --- Auth Page Layout --- */
+.auth-page-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+}
+
+.whatsapp-float:hover{
+    transform: scale(1.1);
+    color: #FFF;
+}
+
+.whatsapp-my-float{
+	margin-top:16px;
+}
+
+main {
+    padding-top: 90px;
+}
+
+/* --- Theme Toggle Button --- */
+#theme-toggle-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    padding: 0;
+}
+
+/* --- Dark Mode --- */
+body.dark-mode {
+    --primary-color: var(--clr-primary-a40); /* Lighter primary for dark mode */
+    --secondary-color: var(--clr-surface-a10); /* Darker surface for secondary */
+    --accent-color: #ffca2c; /* Keep for contrast */
+    --text-color: var(--clr-surface-a40); /* Lighter surface for text */
+    --heading-color: var(--clr-light-a0); /* White headings */
+    --bg-color: var(--clr-surface-a0); /* Changed to use clr-surface-a0 */
+    --surface-bg: var(--clr-surface-a10); /* Slightly lighter than bg */
+    --header-footer-bg: var(--clr-surface-tonal-a10); /* Uses tonal for distinction */
+    --border-color: var(--clr-surface-a20); /* Medium surface for borders */
+    --card-text-color: var(--clr-surface-a40); /* Lighter surface for card text */
+    --header-border-color: rgba(255, 255, 255, 0.1);
+    --warning-color: var(--clr-warning-a10);
+    --info-color: var(--clr-info-a10);
+    
+    /* Base colors from Base colors.txt (repeated for easy access in dark mode context if needed) */
+    --clr-dark-a0: #000000;
+    --clr-light-a0: #ffffff;
+    --clr-primary-a0: #303ef9;
+    --clr-primary-a10: #5a52fb;
+    --clr-primary-a20: #7767fc;
+    --clr-primary-a30: #8f7bfd;
+    --clr-primary-a40: #a590fe;
+    --clr-primary-a50: #b8a6ff;
+    --clr-surface-a0: #121212;
+    --clr-surface-a10: #282828;
+    --clr-surface-a20: #3f3f3f;
+    --clr-surface-a30: #575757;
+    --clr-surface-a40: #717171;
+    --clr-surface-a50: #8b8b8b;
+    --clr-surface-tonal-a0: #1a1726;
+    --clr-surface-tonal-a10: #2f2c3a;
+    --clr-surface-tonal-a20: #464350;
+    --clr-surface-tonal-a30: #5e5b67;
+    --clr-surface-tonal-a40: #76747e;
+    --clr-surface-tonal-a50: #908e97;
+    --clr-success-a0: #22946e;
+    --clr-success-a10: #47d5a6;
+    --clr-success-a20: #9ae8ce;
+    --clr-warning-a0: #a87a2a;
+    --clr-warning-a10: #d7ac61;
+    --clr-warning-a20: #ecd7b2;
+    --clr-danger-a0: #9c2121;
+    --clr-danger-a10: #d94a4a;
+    --clr-danger-a20: #eb9e9e;
+    --clr-info-a0: #21498a;
+    --clr-info-a10: #4077d1;
+    --clr-info-a20: #92b2e5;
+}
+
+body.dark-mode {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* General overrides for dark mode */
+body.dark-mode a {
+    color: var(--primary-color);
+}
+body.dark-mode a:hover {
+    color: var(--clr-primary-a50); /* Use a lighter primary on hover */
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+    color: var(--heading-color);
+}
+
+body.dark-mode .bg-light-gray {
+    background-color: var(--surface-bg) !important;
+}
+
+/* Card overrides */
+body.dark-mode .card {
+    background-color: var(--surface-bg);
+    border-color: var(--border-color);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+body.dark-mode .card:hover {
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .why-choose-us-section .card p {
+    color: var(--clr-light-a0) !important; /* White text for better visibility */
+}
+
+body.dark-mode .inquiry-cart-section .card p {
+    color: var(--clr-light-a0) !important; /* White text for better visibility */
+}
+
+/* --- Profile Section Customizations --- */
+.profile-section .btn-secondary {
+    margin-bottom: 15px !important;
+}
+
+body.dark-mode .profile-section .card p {
+    color: var(--clr-light-a0) !important; /* White text for better visibility */
+}
+
+body.dark-mode .profile-section .card .btn-secondary {
+    background-color: #ffca2c; /* Explicit hex value for accent color */
+    border-color: #ffca2c;
+    color: var(--clr-light-a0); /* White */
+}
+
+/* --- Edit Profile Section Customizations --- */
+.edit-profile-section .card {
+    height: auto;
+}
+
+body.dark-mode .profile-section .card .btn-secondary:hover {
+    background-color: #e0a800; /* Standard darker hover for accent */
+    border-color: #e0a800;
+}
+
+body.dark-mode .profile-section .card .btn-danger {
+    background-color: var(--clr-danger-a10); /* Lighter red from palette */
+    border-color: var(--clr-danger-a10);
+    color: var(--clr-light-a0); /* White */
+}
+
+body.dark-mode .profile-section .card .btn-danger:hover {
+    background-color: var(--clr-danger-a0); /* Darker red from palette on hover */
+    border-color: var(--clr-danger-a0);
+}
+
+/* Admin Add/Edit Product Page Specific Dark Mode Overrides */
+body.dark-mode .card-header {
+    color: var(--clr-light-a0); /* White text for headers in dark mode cards */
+}
+
+body.dark-mode .form-label {
+    color: var(--clr-light-a0); /* White text for form labels in dark mode */
+}
+
+body.dark-mode .form-text {
+    color: var(--clr-light-a0) !important; /* White text for form descriptive text in dark mode */
+}
+
+body.dark-mode .card-body .mt-2 p {
+    color: var(--clr-light-a0) !important; /* White text for "Current Image" in dark mode */
+}
+
+/* Form overrides */
+body.dark-mode .form-control {
+    background-color: var(--clr-surface-tonal-a10); /* Darker tonal for form controls */
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+body.dark-mode .form-control:focus {
+    background-color: var(--clr-surface-tonal-a10);
+    color: var(--text-color);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(165, 144, 254, 0.25);
+}
+
+/* Header and Footer in dark mode - making them slightly different from body */
+body.dark-mode #main-page-header,
+body.dark-mode .footer {
+    background-color: var(--header-footer-bg);
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+}
+body.dark-mode #main-page-navbar {
+    background-color: transparent; /* The header has the color now */
+}
+body.dark-mode .footer {
+    border-top: 1px solid var(--border-color);
+}
+
+/* Navbar buttons and links in dark mode */
+body.dark-mode .navbar-brand {
+    color: var(--header-text-color);
+}
+body.dark-mode .nav-link {
+    color: var(--header-nav-link-color);
+}
+body.dark-mode .nav-link.active,
+body.dark-mode .nav-link:hover {
+    color: var(--primary-color);
+}
+body.dark-mode .navbar-nav .btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+body.dark-mode .navbar-nav .btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: var(--header-text-color);
+}
+
+
+/* Dropdown in dark mode */
+body.dark-mode .dropdown-menu {
+    background-color: var(--clr-surface-tonal-a10); /* Darker tonal for dropdown */
+    border-color: var(--border-color);
+}
+body.dark-mode .dropdown-item {
+    color: var(--header-nav-link-color);
+}
+body.dark-mode .dropdown-item:hover, body.dark-mode .dropdown-item:focus {
+    background-color: var(--primary-color);
+    color: var(--clr-light-a0);
+}
+body.dark-mode .dropdown-divider {
+    border-top-color: var(--border-color);
+}
+
+body.dark-mode .footer a, body.dark-mode .footer h5 {
+    color: var(--header-text-color);
+}
+body.dark-mode .footer a:hover {
+    color: var(--primary-color);
+}
+body.dark-mode .footer .bottom-bar {
+    border-top: 1px solid var(--border-color);
+}
+
+body.dark-mode .whatsapp-float .fab {
+    color: var(--clr-light-a0) !important; /* Ensure the icon is white in dark mode */
+}
+
+.hero-overlay {
+    background: url('../img/hero_background.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+body.dark-mode .hero-overlay {
+    background: url('../img/hero_background.jpg') no-repeat center center;
+    background-size: cover;
+}
+
+/* --- Login Page specific overrides for dark mode --- */
+body.dark-mode .login-section .form-label {
+    color: var(--clr-light-a0); /* White for better contrast in dark mode */
+}
+
+body.dark-mode .login-section .card-footer p {
+    color: var(--clr-light-a0); /* White for better contrast in dark mode */
+}
+
+body.dark-mode .login-section .card-footer a {
+    color: var(--primary-color) !important; /* Ensure primary color for links */
+}
+
+.login-section .card-footer .btn-outline-secondary {
+    border: none !important;
+}
+
+.login-section .card-footer a:hover,
+body.dark-mode .login-section .card-footer a:hover {
+    background-color: transparent !important;
+    color: var(--clr-primary-a20) !important; /* Changed to a lighter shade for visible effect */
+    box-shadow: none !important;
+    text-decoration: none !important;
+}
+
+/* --- Page Header Customizations --- */
+.page-header {
+    background-color: #f8f9fa; /* Light grey background for consistency */
+    padding: 100px 0;
+}
+
+/* Force text inside the header to be white, as it sits on an image */
+.page-header h1,
+.page-header .lead {
+    color: var(--light-color);
+}
+
+/* In dark mode, make the header background transparent to show the body's dark background */
+body.dark-mode .page-header {
+    background-color: transparent;
+}

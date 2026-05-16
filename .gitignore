@@ -1,0 +1,12 @@
+.env
+Git Hub Password.txt
+phpMyAdmin/
+uploads/
+tmp/
+.gemini_security/
+message_to_user.txt
+testsprite_tests/
+*.log
+.vscode/
+.idea/
+node_modules/
