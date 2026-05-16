@@ -161,3 +161,4 @@ On Windows, ensure the IIS/Apache user has modify permissions.
 -   **Payment Gateway:** The payment gateway toggle is implemented in `site_settings.php`, but actual integration with Razorpay/Stripe APIs requires further development and API key configuration (which should be handled securely and not committed to public repositories).
 -   **Error Reporting:** Error reporting is set to `E_ALL` and `display_errors` to `1` in `config.php` for development. **For production, set `display_errors` to `0` and implement robust error logging.**
 >>>>>>> b387ccf (Initial Files)
+# Maa-Tara-Store-Website
