@@ -24,9 +24,11 @@ CREATE TABLE `admins` (
 --
 -- Dumping data for table `admins`
 --
--- Note: The default password is 'admin123'. It should be changed immediately after the first login.
-INSERT INTO `admins` (`id`, `username`, `password`, `email`, `role`) VALUES
-(1, 'admin', '$2y$10$IrosiqL/nJY41QnKlL0R/uJVFnLML2qX3gvj4n2aE72d.4lO8n9iO', 'bhattacharyaankush4@gmail.com', 'admin');
+-- NOTE: Do NOT include real credentials or default passwords in this SQL file.
+-- Create admin accounts manually after deployment, or insert a hashed password placeholder like below and replace it during setup.
+-- Example (commented out):
+-- INSERT INTO `admins` (`id`, `username`, `password`, `email`, `role`) VALUES
+-- (1, 'admin', '<hashed_password_here>', 'your-admin-email@example.com', 'admin');
 
 -- --------------------------------------------------------
 
